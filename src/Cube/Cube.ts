@@ -22,6 +22,21 @@ class Cube {
   constructor(container: HTMLDivElement) {
     camera = createCamera();
     renderer = createRenderer();
+    const noZoomQueryParam = new URLSearchParams(window.location.search).get(
+      "noZoom",
+    );
+    if (
+      noZoomQueryParam !== null &&
+      noZoomQueryParam.toLowerCase() !== "false"
+    ) {
+      const blockWheel = (e: WheelEvent) => {
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+      };
+      renderer.domElement.addEventListener("wheel", blockWheel, {
+        capture: true,
+      });
+    }
     scene = createScene();
 
     cubiesMeshes = createCubies();
