@@ -21,6 +21,8 @@ let cubiesMeshes: CubiesMeshes;
 class Cube {
   constructor(container: HTMLDivElement) {
     camera = createCamera();
+    camera.zoom = 1.8;
+    camera.updateProjectionMatrix();
     renderer = createRenderer();
     const noZoomQueryParam = new URLSearchParams(window.location.search).get(
       "noZoom",
